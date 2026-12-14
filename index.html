@@ -1,23 +1,112 @@
 <!doctype html>
-<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Política de privacidad e instrucciones de eliminación de datos de Social Planner.">
 <title>Privacidad y eliminación de datos · Social Planner</title>
-<style>body{font:18px/1.6 system-ui;color:#193e36;background:#fffdf8;max-width:42rem;margin:auto;padding:5vw}h1,h2{line-height:1.2}</style>
-<main>
-<h1>Privacidad de Social Planner</h1>
-<p>Versión del 13 de diciembre de 2026. Herramienta privada para gestionar publicaciones de cuentas administradas por su titular. No ofrece registro público ni vende datos o crea perfiles de seguidores.</p>
-<p><a href="#eliminacion">Cómo solicitar la eliminación de datos</a></p>
-<h2>Responsable y contacto</h2>
-<p>Responsable de la herramienta: Angélica Gómez. Contacto para consultas y solicitudes: <a href="mailto:agomez.code@gmail.com">agomez.code@gmail.com</a>.</p>
-<h2>Información y finalidad</h2>
-<p>Usamos la identidad de acceso para restringir la aplicación. Al conectar Meta consultamos los nombres e identificadores de las páginas y perfiles profesionales administrados, los permisos y la vigencia del acceso. Usamos autorizaciones de usuario y página para verificar la conexión, gestionar publicaciones autorizadas y confirmar su estado.</p>
-<p>Guardamos las imágenes, textos, fechas, destinos, aprobaciones e identificadores de operaciones necesarios para planificar, evitar duplicados y resolver incidencias. Los registros técnicos incluyen fecha, identificador de solicitud, método y resultado.</p>
-<h2>Almacenamiento y destinatarios</h2>
-<p>En la Mac se utilizan archivos locales, SQLite y el Llavero. La versión alojada utiliza ChatGPT Sites, base de datos D1 y almacenamiento R2. Las credenciales persistentes de la aplicación alojada se cifran por separado. Cada entorno se conecta de forma independiente.</p>
-<p>Cuando se utiliza el conector de ChatGPT, las solicitudes y respuestas también se procesan en la conversación. El simulador está separado del envío a Meta. Si se habilita Instagram, una copia temporal puede almacenarse en Supabase para que Meta la descargue mediante un enlace firmado de hasta cinco minutos. Se intenta retirar al finalizar y se revisan eliminaciones pendientes. Los proveedores pueden tratar información fuera del país de la titular.</p>
-<p>GitHub Pages aloja este aviso público y puede registrar información técnica, como la dirección IP de quienes lo consultan. La aplicación y las cuentas gestionadas permanecen privadas.</p>
-<h2>Conservación</h2>
-<p>Las credenciales se conservan mientras se necesita la conexión y se deben retirar al desconectar el servicio. El contenido activo se conserva mientras se utiliza. La agenda permite configurar la limpieza de imágenes. El historial, las copias descargadas y los registros de incidencias requieren revisión y eliminación separadas. Desconectar Meta no borra automáticamente estas copias.</p>
-<h2 id="eliminacion">Solicitar acceso, corrección o eliminación</h2>
-<p>Escribe al contacto indicado con el asunto «Datos de Social Planner», la cuenta afectada y tu solicitud. No envíes contraseñas, tokens ni imágenes privadas. Verificaremos tu relación con la cuenta, detendremos el tratamiento afectado y comunicaremos el resultado, incluidas las copias retiradas y cualquier conservación necesaria.</p>
-<p>Puedes retirar el acceso de la aplicación en las integraciones comerciales o aplicaciones conectadas de Meta. Para gestionar el contenido ya publicado usa la red correspondiente. La eliminación interna no retira publicaciones remotas ni elimina las conversaciones guardadas por el usuario en ChatGPT.</p>
-</main></html>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #193e36; --body: #30453e; --muted: #536961;
+  --green: #245c4b; --paper: #fffefa; --background: #f3f2ec;
+  --line: #dbe4dc; --accent: #e8f0e9;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--background); color: var(--body);
+  font: 16px/1.8 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+a { color: #175c49; text-underline-offset: .2em; overflow-wrap: anywhere; }
+a:focus-visible { outline: 3px solid #be8b40; outline-offset: 5px; border-radius: 3px; }
+.shell { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+header { background: var(--ink); color: #fffefa; }
+.top { display:flex; align-items:center; justify-content:space-between; gap: 16px; padding-block: 24px; }
+.brand { display:flex; align-items:center; gap:12px; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+.mark { width: 40px; height: 40px; border-radius: 11px; background: #ffffff14; display:grid; place-items:center; }
+.mark svg { width: 28px; height: 28px; }
+.header-label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #e0eae2; }
+.hero { padding-block: 50px 56px; border-top: 1px solid #ffffff22; }
+.eyebrow { color: #ead4a6; font-size: 12px; font-weight: 650; letter-spacing: .15em; text-transform: uppercase; }
+h1 { font: 500 clamp(38px, 5vw, 62px)/1.12 Georgia, "Times New Roman", serif; letter-spacing: -.035em; margin: 12px 0 15px; color: #fffefa; }
+.hero p { margin:0; color: #dce8df; font-size: 14px; }
+.layout { display:grid; grid-template-columns: 250px minmax(0,1fr); gap: 28px; align-items:start; margin-block: 34px 54px; }
+aside { position: sticky; top: 24px; background: var(--paper); border:1px solid var(--line); border-radius: 16px; padding: 23px 18px; }
+.nav-title { font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin:0 0 14px 9px; }
+nav ol { margin:0; padding:0; list-style:none; }
+nav li + li { margin-top: 4px; }
+nav a { display:flex; gap:10px; padding:9px; border-radius: 8px; text-decoration:none; font-size: 14px; line-height: 1.5; font-weight: 550; color: var(--body); }
+nav a:hover { background: var(--accent); color: var(--ink); }
+.nav-num { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+nav li:last-child { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+nav li:last-child a { color: var(--green); font-weight: 700; }
+article { background: var(--paper); border:1px solid var(--line); border-radius: 18px; padding: clamp(25px, 4vw, 54px); box-shadow: 0 10px 36px #193e3608; min-width:0; }
+article p { margin: 0 0 16px; text-align: justify; text-justify: inter-word; hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word; }
+article p:last-child { margin-bottom:0; }
+.intro { font-size: 17px; }
+.jump { display:inline-flex; align-items:center; gap:8px; margin-top: 18px; padding: 10px 16px; border: 1px solid #c6d8ca; border-radius: 8px; background: var(--accent); font-size: 14px; font-weight:650; text-decoration:none; }
+.jump:hover { background: #dce9dd; }
+section { margin-top:32px; padding-top:28px; border-top:1px solid var(--line); scroll-margin-top: 20px; }
+h2 { display:flex; align-items:baseline; gap: 12px; color:var(--ink); font-size: clamp(20px,2.4vw,25px); letter-spacing:-.025em; line-height:1.35; margin:0 0 15px; font-weight: 700; }
+.section-num { color: var(--green); font-size: 13px; font-weight: 650; letter-spacing: .04em; flex:none; }
+#eliminacion { background: #f1f6ef; padding: 26px; border:1px solid #d7e5d6; border-radius:12px; }
+footer { color: var(--muted); border-top:1px solid var(--line); }
+.footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-block: 25px 30px; font-size:13px; }
+.footer-inner a { font-weight: 600; }
+@media(max-width: 800px) {
+ .shell { width:calc(100% - 32px); }
+ .layout { grid-template-columns:1fr; gap:16px; margin-block:20px 35px; }
+ aside { position:static; padding:15px; }
+ nav ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+ nav li + li, nav li:last-child { margin:0; padding:0; border:0; }
+ .hero { padding-block:32px 38px; }
+}
+@media(max-width: 460px) {
+ body { font-size:15px; }
+ .top { padding-block:17px; }
+ .brand { font-size:16px; }
+ .header-label { font-size:10px; letter-spacing:.07em; }
+ .mark { width:34px; height:34px; }
+ article { padding:23px 19px; }
+ nav ol { grid-template-columns:1fr; }
+ nav a { padding:6px 9px; }
+ #eliminacion { padding:18px 15px; }
+ .footer-inner { align-items:flex-start; flex-direction:column; gap:5px; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media print {
+ body,header,article { background:#fff; color:#111; }
+ .shell { width:100%; }
+ h1,.hero p,.brand,.header-label,.eyebrow { color:#111; }
+ .top { padding:0; } .hero { padding:15px 0; }
+ aside,.jump,.mark,.footer-inner a { display:none; }
+ .layout { display:block; margin:0; }
+ article { border:0; padding:0; box-shadow:none; }
+ section { break-inside:avoid; }
+ #eliminacion { background:none; padding:0; border:0; }
+}
+</style>
+</head>
+<body id="inicio">
+<header>
+ <div class="shell">
+  <div class="top">
+   <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 18a8 8 0 0 1 16 0" fill="#f1d199"/><path d="M16 3v4M5 8l3 3M27 8l-3 3" stroke="#f1d199" stroke-width="2" stroke-linecap="round"/><path d="M4 19h24M8 24h16M12 28h8" stroke="#fffefa" stroke-width="2" stroke-linecap="round"/></svg></span>Social Planner</div>
+   <span class="header-label">Privacidad y datos</span>
+  </div>
+  <div class="hero">
+   <span class="eyebrow">Información legal</span>
+   <h1>Privacidad de Social Planner</h1>
+   <p>Versión del <time datetime="2026-12-13">13 de diciembre de 2026</time>.</p>
+  </div>
+ </div>
+</header>
+<main class="shell layout">
+ <aside><nav aria-label="Contenido de la política"><p class="nav-title">En esta página</p><ol><li><a href="#responsable"><span class="nav-num" aria-hidden="true">01</span>Responsable y contacto</a></li><li><a href="#informacion"><span class="nav-num" aria-hidden="true">02</span>Información y finalidad</a></li><li><a href="#almacenamiento"><span class="nav-num" aria-hidden="true">03</span>Almacenamiento y destinatarios</a></li><li><a href="#conservacion"><span class="nav-num" aria-hidden="true">04</span>Conservación</a></li><li><a href="#eliminacion"><span class="nav-num" aria-hidden="true">05</span>Solicitar acceso, corrección o eliminación</a></li></ol></nav></aside>
+ <article aria-label="Política de privacidad">
+  <div class="intro"><p>Herramienta privada para gestionar publicaciones de cuentas administradas por su titular. No ofrece registro público ni vende datos o crea perfiles de seguidores.</p><a class="jump" href="#eliminacion">Cómo solicitar la eliminación de datos <span aria-hidden="true">↓</span></a></div>
+  <section id="responsable" aria-labelledby="responsable-titulo"><h2 id="responsable-titulo"><span class="section-num" aria-hidden="true">01.</span>Responsable y contacto</h2><p>Responsable de la herramienta: Angélica Gómez. Contacto para consultas y solicitudes: <a href="mailto:agomez.code@gmail.com">agomez.code@gmail.com</a>.</p></section><section id="informacion" aria-labelledby="informacion-titulo"><h2 id="informacion-titulo"><span class="section-num" aria-hidden="true">02.</span>Información y finalidad</h2><p>Usamos la identidad de acceso para restringir la aplicación. Al conectar Meta consultamos los nombres e identificadores de las páginas y perfiles profesionales administrados, los permisos y la vigencia del acceso. Usamos autorizaciones de usuario y página para verificar la conexión, gestionar publicaciones autorizadas y confirmar su estado.</p><p>Guardamos las imágenes, textos, fechas, destinos, aprobaciones e identificadores de operaciones necesarios para planificar, evitar duplicados y resolver incidencias. Los registros técnicos incluyen fecha, identificador de solicitud, método y resultado.</p></section><section id="almacenamiento" aria-labelledby="almacenamiento-titulo"><h2 id="almacenamiento-titulo"><span class="section-num" aria-hidden="true">03.</span>Almacenamiento y destinatarios</h2><p>En la Mac se utilizan archivos locales, SQLite y el Llavero. La versión alojada utiliza ChatGPT Sites, base de datos D1 y almacenamiento R2. Las credenciales persistentes de la aplicación alojada se cifran por separado. Cada entorno se conecta de forma independiente.</p><p>Cuando se utiliza el conector de ChatGPT, las solicitudes y respuestas también se procesan en la conversación. El simulador está separado del envío a Meta. Si se habilita Instagram, una copia temporal puede almacenarse en Supabase para que Meta la descargue mediante un enlace firmado de hasta cinco minutos. Se intenta retirar al finalizar y se revisan eliminaciones pendientes. Los proveedores pueden tratar información fuera del país de la titular.</p><p>GitHub Pages aloja este aviso público y puede registrar información técnica, como la dirección IP de quienes lo consultan. La aplicación y las cuentas gestionadas permanecen privadas.</p></section><section id="conservacion" aria-labelledby="conservacion-titulo"><h2 id="conservacion-titulo"><span class="section-num" aria-hidden="true">04.</span>Conservación</h2><p>Las credenciales se conservan mientras se necesita la conexión y se deben retirar al desconectar el servicio. El contenido activo se conserva mientras se utiliza. La agenda permite configurar la limpieza de imágenes. El historial, las copias descargadas y los registros de incidencias requieren revisión y eliminación separadas. Desconectar Meta no borra automáticamente estas copias.</p></section><section id="eliminacion" aria-labelledby="eliminacion-titulo"><h2 id="eliminacion-titulo"><span class="section-num" aria-hidden="true">05.</span>Solicitar acceso, corrección o eliminación</h2><p>Escribe al contacto indicado con el asunto «Datos de Social Planner», la cuenta afectada y tu solicitud. No envíes contraseñas, tokens ni imágenes privadas. Verificaremos tu relación con la cuenta, detendremos el tratamiento afectado y comunicaremos el resultado, incluidas las copias retiradas y cualquier conservación necesaria.</p><p>Puedes retirar el acceso de la aplicación en las integraciones comerciales o aplicaciones conectadas de Meta. Para gestionar el contenido ya publicado usa la red correspondiente. La eliminación interna no retira publicaciones remotas ni elimina las conversaciones guardadas por el usuario en ChatGPT.</p></section>
+ </article>
+</main>
+<footer><div class="shell footer-inner"><span>Social Planner · Privacidad y protección de datos</span><a href="#inicio">Volver al inicio ↑</a></div></footer>
+</body>
+</html>
